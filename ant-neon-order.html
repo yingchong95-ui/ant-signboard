@@ -244,6 +244,36 @@ textarea { resize:vertical; min-height:70px; line-height:1.5; }
       "price": "15",
       "priceCurrency": "MYR",
       "unitText": "per metre"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": [
+        "MY",
+        "SG"
+      ],
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": [
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "MY"
+        },
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "SG"
+        }
+      ],
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 5,
+          "maxValue": 10,
+          "unitCode": "DAY"
+        }
+      }
     }
   },
   "areaServed": [
@@ -640,6 +670,14 @@ textarea { resize:vertical; min-height:70px; line-height:1.5; }
     <summary>Where are you located?</summary>
     <div class="faq-a">Our workshop is at 6, Jalan Puncak, Taman Perindustrian Puncak, 81800 Ulu Tiram, Johor — open Monday–Saturday, 9:00am–6:00pm. We serve Johor Bahru, Kuala Lumpur and Singapore. <a href="https://maps.app.goo.gl/qQHrYFrb7GpRwXY9A" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>
   </details>
+  <details class="faq-item">
+    <summary>Do you deliver, and how much does delivery cost?</summary>
+    <div class="faq-a">Self-collection at our workshop in Ulu Tiram, Johor Bahru is free. Delivery is available within Johor Bahru and to Kuala Lumpur and Singapore. The delivery charge depends on the location and is confirmed by our team after you place your order.</div>
+  </details>
+  <details class="faq-item">
+    <summary>What is your return and refund policy?</summary>
+    <div class="faq-a">Every order is custom-made to your artwork and size, so we do not accept returns or exchanges once the design is confirmed. If your order arrives faulty or we made a mistake, contact us as soon as you receive it and we will reprint it or refund you.</div>
+  </details>
   </section>
 </div><!-- /page -->
 
@@ -966,6 +1004,22 @@ updateCartBadge();
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Our workshop is at 6, Jalan Puncak, Taman Perindustrian Puncak, 81800 Ulu Tiram, Johor — open Monday–Saturday, 9:00am–6:00pm. We serve Johor Bahru, Kuala Lumpur and Singapore."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you deliver, and how much does delivery cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Self-collection at our workshop in Ulu Tiram, Johor Bahru is free. Delivery is available within Johor Bahru and to Kuala Lumpur and Singapore. The delivery charge depends on the location and is confirmed by our team after you place your order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is your return and refund policy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every order is custom-made to your artwork and size, so we do not accept returns or exchanges once the design is confirmed. If your order arrives faulty or we made a mistake, contact us as soon as you receive it and we will reprint it or refund you."
    }
   }
  ]

@@ -32,22 +32,62 @@
   "description": "Programmable P10 LED scrolling banner displays made in Johor Bahru — red or white, RM120 per sq ft. Preview your message live, see your price instantly and order online.",
   "image": "https://shop.jbsignboard.com/og-image.png",
   "category": "LED Display",
-  "brand": { "@type": "Brand", "name": "A&T Signboard & Printing" },
+  "brand": {
+    "@type": "Brand",
+    "name": "A&T Signboard & Printing"
+  },
   "offers": {
     "@type": "Offer",
     "url": "https://shop.jbsignboard.com/ant-led-banner-order",
     "priceCurrency": "MYR",
     "price": "66",
     "availability": "https://schema.org/InStock",
-    "seller": { "@type": "Organization", "name": "A&T Signboard & Printing" },
+    "seller": {
+      "@type": "Organization",
+      "name": "A&T Signboard & Printing"
+    },
     "priceSpecification": {
       "@type": "UnitPriceSpecification",
       "price": "120",
       "priceCurrency": "MYR",
       "unitText": "per square foot"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": [
+        "MY",
+        "SG"
+      ],
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": [
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "MY"
+        },
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "SG"
+        }
+      ],
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 5,
+          "maxValue": 7,
+          "unitCode": "DAY"
+        }
+      }
     }
   },
-  "areaServed": ["Johor Bahru", "Kuala Lumpur", "Singapore"]
+  "areaServed": [
+    "Johor Bahru",
+    "Kuala Lumpur",
+    "Singapore"
+  ]
 }
 </script>
 <style>
@@ -347,6 +387,14 @@ mark.todo{background:#fef08a;color:inherit;padding:0 2px;border-radius:3px}
     <summary>Where are you located?</summary>
     <div class="faq-a">Our workshop is at 6, Jalan Puncak, Taman Perindustrian Puncak, 81800 Ulu Tiram, Johor — open Monday–Saturday, 9:00am–6:00pm. We serve Johor Bahru, Kuala Lumpur and Singapore. <a href="https://maps.app.goo.gl/qQHrYFrb7GpRwXY9A" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>
   </details>
+  <details class="faq-item">
+    <summary>Do you deliver, and how much does delivery cost?</summary>
+    <div class="faq-a">Self-collection at our workshop in Ulu Tiram, Johor Bahru is free. Delivery is available within Johor Bahru and to Kuala Lumpur and Singapore. The delivery charge depends on the location and is confirmed by our team after you place your order.</div>
+  </details>
+  <details class="faq-item">
+    <summary>What is your return and refund policy?</summary>
+    <div class="faq-a">Every order is custom-made to your artwork and size, so we do not accept returns or exchanges once the design is confirmed. If your order arrives faulty or we made a mistake, contact us as soon as you receive it and we will reprint it or refund you.</div>
+  </details>
   </section>
 
 </div>
@@ -624,6 +672,22 @@ recalc();
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Our workshop is at 6, Jalan Puncak, Taman Perindustrian Puncak, 81800 Ulu Tiram, Johor — open Monday–Saturday, 9:00am–6:00pm. We serve Johor Bahru, Kuala Lumpur and Singapore. Open in Google Maps"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you deliver, and how much does delivery cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Self-collection at our workshop in Ulu Tiram, Johor Bahru is free. Delivery is available within Johor Bahru and to Kuala Lumpur and Singapore. The delivery charge depends on the location and is confirmed by our team after you place your order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is your return and refund policy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every order is custom-made to your artwork and size, so we do not accept returns or exchanges once the design is confirmed. If your order arrives faulty or we made a mistake, contact us as soon as you receive it and we will reprint it or refund you."
    }
   }
  ]

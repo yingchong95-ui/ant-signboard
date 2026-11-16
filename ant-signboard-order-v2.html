@@ -655,6 +655,27 @@ header{background:var(--navy);padding:0 2rem;height:68px;display:flex;align-item
     "seller": {
       "@type": "Organization",
       "name": "A&T Signboard & Printing"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": [
+        "MY",
+        "SG"
+      ],
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": [
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "MY"
+        },
+        {
+          "@type": "DefinedRegion",
+          "addressCountry": "SG"
+        }
+      ]
     }
   },
   "areaServed": [
@@ -1479,6 +1500,14 @@ header{background:var(--navy);padding:0 2rem;height:68px;display:flex;align-item
       <summary>Which areas do you serve?</summary>
       <div class="faq-a">We serve Johor Bahru (Ulu Tiram), Kuala Lumpur (Subang Jaya) and Singapore. Our workshop is at 6, Jalan Puncak, Taman Perindustrian Puncak, 81800 Ulu Tiram, Johor — open Monday–Saturday, 9:00am–6:00pm. <a href="https://maps.app.goo.gl/qQHrYFrb7GpRwXY9A" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>
     </details>
+  <details class="faq-item">
+    <summary>Do you deliver, and how much does delivery cost?</summary>
+    <div class="faq-a">Self-collection at our workshop in Ulu Tiram, Johor Bahru is free. Delivery is available within Johor Bahru and to Kuala Lumpur and Singapore. The delivery charge depends on the location and is confirmed by our team after you place your order.</div>
+  </details>
+  <details class="faq-item">
+    <summary>What is your return and refund policy?</summary>
+    <div class="faq-a">Every order is custom-made to your artwork and size, so we do not accept returns or exchanges once the design is confirmed. If your order arrives faulty or we made a mistake, contact us as soon as you receive it and we will reprint it or refund you.</div>
+  </details>
   </section>
 </div>
 
@@ -4359,6 +4388,22 @@ function closeGuide() {
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "We serve Johor Bahru (Ulu Tiram), Kuala Lumpur (Subang Jaya) and Singapore. Our workshop is at 6, Jalan Puncak, Taman Perindustrian Puncak, 81800 Ulu Tiram, Johor — open Monday–Saturday, 9:00am–6:00pm."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you deliver, and how much does delivery cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Self-collection at our workshop in Ulu Tiram, Johor Bahru is free. Delivery is available within Johor Bahru and to Kuala Lumpur and Singapore. The delivery charge depends on the location and is confirmed by our team after you place your order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is your return and refund policy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every order is custom-made to your artwork and size, so we do not accept returns or exchanges once the design is confirmed. If your order arrives faulty or we made a mistake, contact us as soon as you receive it and we will reprint it or refund you."
    }
   }
  ]
