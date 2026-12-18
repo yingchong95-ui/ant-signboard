@@ -7,9 +7,11 @@ const { calculatePrice, PRICING_GUIDE, PRODUCT_ENUM } = require('./pricing.js');
 // ── 简易限流：记录每个 IP 的请求次数（每次冷启动重置，适合低流量网站）──
 const ipRequestCount = {};
 const RATE_LIMIT_PER_IP = 30;    // 每个 IP 每个函数实例最多 30 次用户消息
-const MAX_TOKENS_CAP = 1024;     // 单次回复 token 上限（报价明细需要更多空间）
+const MAX_TOKENS_CAP = 2048;     // 单次回复 token 上限（Sonnet 5.5 的思考也算在 max_tokens 里，所以比旧版大）
+const THINKING_ROOM = 1024;      // 在前端要的回复长度之外，再留给思考的空间
 const MAX_TOOL_LOOPS = 6;        // 工具调用循环上限，防止死循环
-const DEFAULT_MODEL = 'claude-sonnet-4-5-20250929';
+const MODEL = 'claude-sonnet-5-5';   // 旧的 claude-sonnet-4-5-20250929 已于 2026-11-30 停用
+const REFUSAL_TEXT = '抱歉，这个问题我无法回答。如需报价或协助，请直接 WhatsApp 我们：+60 19-790 1150。';
 
 const CORS = {
   'Content-Type': 'application/json',
@@ -66,8 +68,8 @@ exports.handler = async function (event) {
   try { requestBody = JSON.parse(event.body); }
   catch (e) { return reply(400, { error: '请求 body 不是合法 JSON' }); }
 
-  const model = requestBody.model || DEFAULT_MODEL;
-  const maxTokens = Math.min(requestBody.max_tokens || 512, MAX_TOKENS_CAP);
+  // 模型固定在后端，不接受前端指定（避免别人用更贵的模型刷你的 API 额度）
+  const maxTokens = Math.min((requestBody.max_tokens || 512) + THINKING_ROOM, MAX_TOKENS_CAP);
   const enablePricing = !!requestBody.enable_pricing;
 
   let system = requestBody.system || '';
@@ -82,7 +84,13 @@ exports.handler = async function (event) {
   try {
     let data;
     for (let loop = 0; loop < MAX_TOOL_LOOPS; loop++) {
-      const body = { model, max_tokens: maxTokens, messages };
+      const body = {
+        model: MODEL,
+        max_tokens: maxTokens,
+        messages,
+        output_config: { effort: 'low' },  // 聊天用 low：简单问题不思考，回得快、也省钱
+        fallbacks: 'default',              // 模型拒答时，由 Anthropic 自动换备用模型再试
+      };
       if (system) body.system = system;
       if (tools) body.tools = tools;
 
@@ -92,6 +100,7 @@ exports.handler = async function (event) {
           'Content-Type': 'application/json',
           'x-api-key': key,
           'anthropic-version': '2023-06-01',
+          'anthropic-beta': 'server-side-fallback-2026-07-01',
         },
         body: JSON.stringify(body),
       });
@@ -103,6 +112,7 @@ exports.handler = async function (event) {
       if (data.stop_reason !== 'tool_use') break;
 
       // 有工具调用 → 在本地执行计算，再把结果回传给模型
+      // （content 里的 thinking 区块要原封不动传回去）
       messages.push({ role: 'assistant', content: data.content });
       const toolResults = [];
       for (const block of data.content) {
@@ -119,7 +129,11 @@ exports.handler = async function (event) {
       messages.push({ role: 'user', content: toolResults });
     }
 
-    return reply(200, data);
+    // 只把文字区块交给前端：Sonnet 5.5 的回复可能以空的 thinking 区块开头，
+    // 首页聊天读的是 content[0].text，不过滤就会显示"无法回答"
+    let content = (data.content || []).filter(function (b) { return b.type === 'text' && b.text; });
+    if (!content.length && data.stop_reason === 'refusal') content = [{ type: 'text', text: REFUSAL_TEXT }];
+    return reply(200, Object.assign({}, data, { content }));
   } catch (err) {
     return reply(500, { error: '调用 Anthropic API 失败: ' + err.message });
   }
